@@ -101,6 +101,7 @@ main.wrap {
         radial-gradient(ellipse at 90% 50%,
         rgba(160, 0, 20, 0.18), transparent 45%),
         #080808;
+}
 footer{padding:28px 0 48px;border-top:1.5px solid var(--line);color:var(--mute);font-size:15px}
 </style>
 </head>
@@ -117,7 +118,7 @@ footer{padding:28px 0 48px;border-top:1.5px solid var(--line);color:var(--mute);
     <h1>Personnalisez le son et le <em>CarPlay</em> de votre voiture</h1>
     <svg class="pulse" viewBox="0 0 800 60" aria-hidden="true" preserveAspectRatio="none"><path d="M0 40 H470 L500 42 L530 12 L560 52 L590 4 L625 56 L650 40 H800"/></svg>
     <p class="lead">Installation de CarPlay, haut-parleurs, caissons de basses, amplis et caméras de recul à Clermont-Ferrand et alentours.</p>
-    <div class="btns"><a class="btn" href="https://www.instagram.com/autotechinstal63" target="_blank" rel="noopener">Demander un devis</a></a></div>
+    <div class="btns"><a class="btn" href="https://ig.me/m/autotechinstal63" target="_blank" rel="noopener">Demander un devis</a></div>
     <div class="facts">
       <div class="fact"><span class="price">Dès 25 €</span><span>de pose, selon la prestation</span></div>
       <div class="fact"><span class="price">63000</span><span>Clermont-Ferrand et alentours</span></div>
@@ -126,7 +127,7 @@ footer{padding:28px 0 48px;border-top:1.5px solid var(--line);color:var(--mute);
   </div>
 
   <section id="prestations">
-    <h2>Prestation</h2>
+    <h2>Prestations</h2>
     <p class="sub">Prix de la main-d’œuvre.</p>
 
     <div style="display:flex;align-items:center;gap:14px;margin:34px 0 20px">
@@ -136,7 +137,7 @@ footer{padding:28px 0 48px;border-top:1.5px solid var(--line);color:var(--mute);
     </div>
 
     <div class="grid">
-      <div class="card"><img src="./carpaly.png" alt="CarPlay"><div class="t"><span class="name">CarPlay</span><span class="price">45 €</span></div></div>
+      <div class="card"><img src="carpaly.png" alt="CarPlay" loading="lazy"><div class="t"><span class="name">CarPlay</span><span class="price">45 €</span></div></div>
       <div class="card"><img src="camera.png" alt="Camera recul" loading="lazy"><div class="t"><span class="name">Caméra de recul</span><span class="price">25 €</span></div></div>
     </div>
 
@@ -182,8 +183,8 @@ footer{padding:28px 0 48px;border-top:1.5px solid var(--line);color:var(--mute);
   <section id="faq">
     <h2>Questions fréquentes</h2>
     <div style="margin-top:20px">
-      <details><summary>Qu’est-ce que CarPlay ?</summary><p>CarPlay affiche sur l’écran de votre voiture les applications de votre Telephone : navigation, musique, appels et messages, avec une interface simple à utiliser en conduisant.</p></details>
-      <details><summary>Ma voiture peut-elle avoir CarPlay ?</summary><p>Cela dépend de votre voiture et de son écran.Mais pour la plupart des véhicules oui.</p></details>
+      <details><summary>Qu’est-ce que CarPlay ?</summary><p>CarPlay affiche sur l’écran de votre voiture les applications de votre téléphone : navigation, musique, appels et messages, avec une interface simple à utiliser en conduisant.</p></details>
+      <details><summary>Ma voiture peut-elle avoir CarPlay ?</summary><p>Cela dépend de votre voiture et de son écran. Mais pour la plupart des véhicules oui.</p></details>
       <details><summary>Le matériel est-il fourni ?</summary><p>Le matériel n’est pas fourni. Si vous préférez, je peux le commander pour vous, avec un supplément par rapport à un achat de votre côté.</p></details>
       <details><summary>Où intervenez-vous ?</summary><p>À Clermont-Ferrand et dans les alentours. Écrivez-moi pour confirmer votre secteur.</p></details>
     </div>
@@ -223,7 +224,7 @@ footer{padding:28px 0 48px;border-top:1.5px solid var(--line);color:var(--mute);
 </style>
 <div id="lecteur" style="position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;max-width:calc(100vw - 32px);background:#e11d2a;color:#fff;border-radius:18px;padding:10px 16px;font:500 16px Barlow,sans-serif">
   <button id="prev" type="button" aria-label="Musique précédente">⏮</button>
-  <button id="play" type="button" aria-label="Lecture ou pause">🔊 Son</button>
+  <button id="play" type="button" aria-label="Lecture ou pause">▶️</button>
   <button id="next" type="button" aria-label="Musique suivante">⏭</button>
   <input id="vol" type="range" min="0" max="100" value="50" aria-label="Volume" style="width:90px;accent-color:#fff;cursor:pointer">
   <span id="titre" style="flex-basis:100%;text-align:center;font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
@@ -255,8 +256,8 @@ bPlay.addEventListener('click',function(){
 });
 bNext.addEventListener('click',function(){charger(i+1,!son.paused||!son.src?true:false);});
 bPrev.addEventListener('click',function(){charger(i-1,!son.paused||!son.src?true:false);});
-son.addEventListener('play',function(){bPlay.textContent=' ▶️';});
-son.addEventListener('pause',function(){bPlay.textContent=' ⏸️';});
+son.addEventListener('play',function(){bPlay.textContent='⏸️';});
+son.addEventListener('pause',function(){bPlay.textContent='▶️';});
 son.addEventListener('ended',function(){charger(i+1,true);});
 vol.addEventListener('input',function(){son.volume=vol.value/100;});
 titre.textContent=(1)+'/'+pistes.length+' · '+pistes[0].titre;
@@ -269,7 +270,7 @@ titre.textContent=(1)+'/'+pistes.length+' · '+pistes[0].titre;
       <p>Téléphone : <a href="tel:+33642880280">06 42 88 02 80</a></p>
       <p>Instagram : <a href="https://www.instagram.com/autotechinstal63" target="_blank" rel="noopener">@autotechinstal63</a></p>
       <p>TikTok : <a href="https://www.tiktok.com/@autotechinstall63" target="_blank" rel="noopener">@autotechinstall63</a></p>
-      <div class="btns" style="margin-top:14px"><a class="btn" href="https://www.instagram.com/autotechinstal63" target="_blank" rel="noopener">Demander un devis</a><a class="btn alt" href="tel:+33642880280">Appeler</a></div>
+      <div class="btns" style="margin-top:14px"><a class="btn" href="https://ig.me/m/autotechinstal63" target="_blank" rel="noopener">Demander un devis</a><a class="btn alt" href="tel:+33642880280">Appeler</a></div>
     </div>
   </section>
 </main>
