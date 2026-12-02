@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AuTotech Install – CarPlay, audio et caméra de recul à Clermont-Ferrand</title>
+<meta name="description" content="Installation de CarPlay, haut-parleurs, caissons, amplis et caméras de recul à Clermont-Ferrand et alentours.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500&display=swap">
+<style>
+:root{--bg:#0c0c0e;--panel:#151518;--ink:#f4f4f5;--mute:#a1a1a8;--red:#e11d2a;--line:#3a1317;--hd:rgba(12,12,14,.92);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f6f7;--panel:#fff;--ink:#141416;--mute:#5b5b63;--red:#c8101d;--line:#f0b9bd;--hd:rgba(246,246,247,.94)}}
+:root[data-theme="dark"]{--bg:#0c0c0e;--panel:#151518;--ink:#f4f4f5;--mute:#a1a1a8;--red:#e11d2a;--line:#3a1317;--hd:rgba(12,12,14,.92)}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Barlow,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+h1,h2,.name,.price,.logo{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-style:italic;font-weight:800}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hd);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{font-size:26px;color:var(--ink);text-decoration:none}.logo b{color:var(--red)}
+nav.menu{display:flex;gap:18px;align-items:center}
+nav.menu a{color:var(--mute);text-decoration:none;font-weight:500}
+nav.menu a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:500;padding:12px 22px;border-radius:8px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--red)}
+.btn.sm{padding:8px 16px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:720px){nav.menu a:not(.btn){display:none}}
+.hero{padding:60px 0 30px}
+.hero h1{font-size:clamp(46px,11vw,100px);line-height:.94;margin:0;max-width:11em}
+.hero h1 em{color:var(--red)}
+.pulse{display:block;width:100%;height:60px;margin:20px 0 6px}
+.pulse path{fill:none;stroke:var(--red);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.pulse path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+.lead{max-width:36em;color:var(--mute);margin:8px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:36px}
+.fact{border:1.5px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--panel)}
+.fact .price{font-size:34px;color:var(--red);display:block;line-height:1}
+.fact span:last-child{color:var(--mute);font-size:15px}
+section{padding:44px 0}
+h2{font-size:clamp(34px,7vw,54px);margin:0 0 8px;line-height:1}
+.sub{color:var(--mute);max-width:36em;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;color:var(--mute);font-size:15px;background:repeating-linear-gradient(135deg,transparent 0 12px,var(--line) 12px 13px)}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px}
+.name{font-size:22px;line-height:1.1}
+.price{white-space:nowrap}
+.card .price{color:var(--red);font-size:26px}
+.steps{display:grid;gap:14px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding-left:50px;position:relative;max-width:40em}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:italic 800 19px/34px "Barlow Condensed",sans-serif;text-align:center}
+.steps strong{display:block;font:italic 800 24px/1.1 "Barlow Condensed",sans-serif}
+details{border:1.5px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:500}
+details p{margin:0;padding:0 18px 16px;color:var(--mute);max-width:44em}
+.contact{border:1.5px solid var(--red);border-radius:14px;padding:28px;background:var(--panel)}
+.contact p{margin:6px 0}
+.contact a:not(.btn){color:var(--ink)}
+.zone{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:24px;align-items:center}
+@media (max-width:760px){.zone{grid-template-columns:1fr}}
+.map{width:100%;height:auto;display:block;background:var(--panel);border:1.5px solid var(--line);border-radius:12px}
+.map .grid-l{stroke:var(--line);stroke-width:.6;opacity:.7}
+.map .ring{fill:var(--red);fill-opacity:.15;stroke:var(--red);stroke-width:1.6;stroke-dasharray:5 4}
+.map .dot{fill:var(--ink)}
+.map text{fill:var(--mute);font:500 10px Barlow,system-ui,sans-serif}
+.map text.main{fill:var(--ink);font-weight:700}
+.map .pin{fill:var(--red)}
+.map .pin-c{fill:#fff}
+body {
+    margin: 0;
+    background:
+        radial-gradient(
+            ellipse at 85% 40%,
+            rgba(120, 0, 20, 0.20),
+            transparent 55%
+        ),
+        #0c0c0e;
+    color: white;
+}
+
+main.wrap {
+    background: transparent !important;
+}
+
+.hero {
+    position: relative;
+    overflow: visible;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+/* Effets lumineux rouges */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 90% 50%,
+        rgba(160, 0, 20, 0.18), transparent 45%),
+        #080808;
+footer{padding:28px 0 48px;border-top:1.5px solid var(--line);color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+  
+<header class="top"><div class="wrap">
+  <a class="logo" href="#accueil">Auto<b>Tech</b> Install</a>
+  <nav class="menu" aria-label="Navigation"><a href="#prestations">Prestations</a><a href="#realisations">Réalisations</a><a href="#faq">Questions</a><a href="#videos">Vidéos</a><a href="#zone">Zone d'intervention</a><a href="#contact">Contact</a><a class="btn sm" href="tel:+33642880280">Appeler</a></nav>
+</div></header>
+
+
+<main class="wrap" id="accueil">
+  <div class="hero">
+    <h1>Personnalisez le son et le <em>CarPlay</em> de votre voiture</h1>
+    <svg class="pulse" viewBox="0 0 800 60" aria-hidden="true" preserveAspectRatio="none"><path d="M0 40 H470 L500 42 L530 12 L560 52 L590 4 L625 56 L650 40 H800"/></svg>
+    <p class="lead">Installation de CarPlay, haut-parleurs, caissons de basses, amplis et caméras de recul à Clermont-Ferrand et alentours.</p>
+    <div class="btns"><a class="btn" href="https://www.instagram.com/autotechinstal63" target="_blank" rel="noopener">Demander un devis</a></a></div>
+    <div class="facts">
+      <div class="fact"><span class="price">Dès 25 €</span><span>de pose, selon la prestation</span></div>
+      <div class="fact"><span class="price">63000</span><span>Clermont-Ferrand et alentours</span></div>
+      <div class="fact"><span class="price">DM</span><span>Devis et conseils en message privé</span></div>
+    </div>
+  </div>
+
+  <section id="prestations">
+    <h2>Préstation</h2>
+    <p class="sub">Prix de la main-d’œuvre.</p>
+
+    <div style="display:flex;align-items:center;gap:14px;margin:34px 0 20px">
+      <span style="flex:1;height:1.5px;background:var(--line)"></span>
+      <h2 style="margin:0">Multimédia </h2>
+      <span style="flex:1;height:1.5px;background:var(--line)"></span>
+    </div>
+
+    <div class="grid">
+      <div class="card"><img src="images/carpaly.png" alt="CarPlay" loading="lazy"><div class="t"><span class="name">CarPlay</span><span class="price">45 €</span></div></div>
+      <div class="card"><img src="images/camera.png" alt="Camera recul" loading="lazy"><div class="t"><span class="name">Caméra de recul</span><span class="price">25 €</span></div></div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:14px;margin:34px 0 20px">
+      <span style="flex:1;height:1.5px;background:var(--line)"></span>
+      <h2 style="margin:0">Audio</h2>
+      <span style="flex:1;height:1.5px;background:var(--line)"></span>
+    </div>
+
+    <div class="grid">
+      <div class="card"><img src="images/haut.png" alt="Haut-parleurs avant ou arrière" loading="lazy"><div class="t"><span class="name">Haut-parleurs avant ou arrière</span><span class="price">35 €</span></div></div>
+      <div class="card"><img src="images/hautparm.png" alt="Haut-parleurs avant + arrière" loading="lazy"><div class="t"><span class="name">Haut-parleurs avant + arrière</span><span class="price">65 €</span></div></div>
+      <div class="card"><img src="images/cables.png" alt="Ajout et passage câbles haut-parleurs" loading="lazy"><div class="t"><span class="name">Ajout et passage câbles haut-parleurs</span><span class="price">30 €</span></div></div>
+      <div class="card"><img src="images/cais.png" alt="Caisson préamplifié" loading="lazy"><div class="t"><span class="name">Caisson préamplifié</span><span class="price">60 €</span></div></div>
+      <div class="card"><img src="images/caissonampli.png" alt="Caisson + ampli" loading="lazy"><div class="t"><span class="name">Caisson + ampli</span><span class="price">90 €</span></div></div>
+      <div class="card"><img src="images/complet.png" alt="Installation complète" loading="lazy"><div class="t"><span class="name">Installation complète </span><span class="price">125 €</span></div></div>
+    </div>
+    
+  </section>
+
+  <section id="deroulement">
+    <h2>Comment ça se passe</h2>
+    <ol class="steps" style="margin-top:20px">
+      <li><strong>Vous demandez un devis</strong>Envoyez-moi un message avec le modèle et l’année de votre voiture, et une photo de votre écran ou de votre autoradio.</li>
+      <li><strong>Je vous conseille</strong>Je vous dis quel matériel est compatible avec votre voiture et ce que la pose demande.</li>
+      <li><strong>On fixe un rendez-vous</strong>Vous achetez le matériel, puis je fais l’installation.</li>
+    </ol>
+  </section>
+
+  <section id="realisations">
+    <h2>Réalisations</h2>
+    <p class="sub">Quelques installations faites à Clermont-Ferrand.</p>
+    <div class="grid">
+      <div class="card"><div class="ph">Photo à venir</div></div>
+      <div class="card"><div class="ph">Photo à venir</div></div>
+      <div class="card"><div class="ph">Photo à venir</div></div>
+      <div class="card"><div class="ph">Photo à venir</div></div>
+      <div class="card"><div class="ph">Photo à venir</div></div>
+      <div class="card"><div class="ph">Photo à venir</div></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions fréquentes</h2>
+    <div style="margin-top:20px">
+      <details><summary>Qu’est-ce que CarPlay ?</summary><p>CarPlay affiche sur l’écran de votre voiture les applications de votre Telephone : navigation, musique, appels et messages, avec une interface simple à utiliser en conduisant.</p></details>
+      <details><summary>Ma voiture peut-elle avoir CarPlay ?</summary><p>Cela dépend de votre voiture et de son écran.Mais pour la plupart des véhicules oui.</p></details>
+      <details><summary>Le matériel est-il fourni ?</summary><p>Le matériel n’est pas fourni. Si vous préférez, je peux le commander pour vous, avec un supplément par rapport à un achat de votre côté.</p></details>
+      <details><summary>Où intervenez-vous ?</summary><p>À Clermont-Ferrand et dans les alentours. Écrivez-moi pour confirmer votre secteur.</p></details>
+    </div>
+  </section>
+
+  <section id="videos">
+    <h2>Vidéos</h2>
+    <p class="sub">Mes dernières installations sur TikTok.</p>
+    <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@autotechinstall63" data-unique-id="autotechinstall63" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0">
+      <section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@autotechinstall63?refer=creator_embed">@autotechinstall63</a></section>
+    </blockquote>
+    <script async src="https://www.tiktok.com/embed.js"></script>
+  </section>
+
+  <section id="zone">
+    <h2>Zone d’intervention</h2>
+    <div class="zone">
+      <svg class="map" viewBox="0 0 330 330" role="img" aria-label="Carte de la zone d’intervention autour de Clermont-Ferrand">
+        <path class="grid-l" d="M0 55H330M0 110H330M0 165H330M0 220H330M0 275H330M55 0V330M110 0V330M165 0V330M220 0V330M275 0V330"/>
+        <circle class="ring" cx="163" cy="161.5" r="157"/>
+        <g class="dot"><circle cx="172" cy="103" r="3"/><circle cx="175" cy="137" r="3"/><circle cx="220" cy="151.5" r="3"/><circle cx="210" cy="177.5" r="3"/><circle cx="215" cy="200.5" r="3"/><circle cx="172" cy="211.5" r="3"/><circle cx="127" cy="217.5" r="3"/><circle cx="220" cy="278" r="3"/></g>
+        <text x="180" y="106">Riom</text><text x="183" y="140">Gerzat</text><text x="228" y="154">Pont-du-Château</text><text x="218" y="181">Cournon</text><text x="223" y="204">Les Martres-de-Veyre</text><text x="180" y="226">Plauzat</text><text x="119" y="221" text-anchor="end">Aydat</text><text x="228" y="281">Issoire</text>
+        <g transform="translate(163 161.5)"><path class="pin" d="M0 0C-5 -9 -10 -14 -10 -20a10 10 0 1 1 20 0C10 -14 5 -9 0 0z"/><circle class="pin-c" cx="0" cy="-20" r="3.5"/></g>
+        <text class="main" x="150" y="158" text-anchor="end">Clermont-Ferrand</text>
+      </svg>
+      <div>
+        <p class="sub" style="margin:0 0 12px">J’interviens à Clermont-Ferrand et dans un rayon d’environ 35 km : Gerzat, Riom, Pont-du-Château, Cournon, Les Martres-de-Veyre, Plauzat, Aydat, Issoire et les communes entre elles.</p>
+        <p class="sub" style="margin:0">Votre commune n’est pas citée ? Écrivez-moi, je vous confirme.</p>
+      </div>
+    </div>
+  </section>
+
+ <audio id="son" preload="none"></audio>
+<style>
+#lecteur button{background:none;color:#fff;border:0;font:inherit;cursor:pointer;padding:4px 6px}
+#lecteur button:focus-visible{outline:2px solid #fff;border-radius:6px}
+</style>
+<div id="lecteur" style="position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;max-width:calc(100vw - 32px);background:#e11d2a;color:#fff;border-radius:18px;padding:10px 16px;font:500 16px Barlow,sans-serif">
+  <button id="prev" type="button" aria-label="Musique précédente">⏮</button>
+  <button id="play" type="button" aria-label="Lecture ou pause">🔊 Son</button>
+  <button id="next" type="button" aria-label="Musique suivante">⏭</button>
+  <input id="vol" type="range" min="0" max="100" value="50" aria-label="Volume" style="width:90px;accent-color:#fff;cursor:pointer">
+  <span id="titre" style="flex-basis:100%;text-align:center;font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+</div>
+<script>
+var pistes=[
+  {titre:'Jet Lag', src:'jet-lag.mp3'},
+  {titre:'Je Pense a toi', src:'jepenseatoi.mp3'},
+  {titre:'Uber', src:'uber.mp3'},
+  {titre:'Mode de vie', src:'modedevie.mp3'},
+  {titre:'Triple V', src:'triplev.mp3'},
+  {titre:'Fille a papa', src:'filleapapa.mp3'},
+  {titre:'Cybercterlar', src:'cyber.mp3'},
+  {titre:'Dis Moi', src:'dis-moi.mp3'}
+];
+var son=document.getElementById('son'),bPlay=document.getElementById('play'),
+    bPrev=document.getElementById('prev'),bNext=document.getElementById('next'),
+    vol=document.getElementById('vol'),titre=document.getElementById('titre'),i=0;
+son.volume=0.5;
+function charger(n,lire){
+  i=(n+pistes.length)%pistes.length;
+  son.src=pistes[i].src;
+  titre.textContent=(i+1)+'/'+pistes.length+' · '+pistes[i].titre;
+  if(lire){son.play().catch(function(){});}
+}
+bPlay.addEventListener('click',function(){
+  if(!son.src){charger(i,true);return;}
+  if(son.paused){son.play().catch(function(){});}else{son.pause();}
+});
+bNext.addEventListener('click',function(){charger(i+1,!son.paused||!son.src?true:false);});
+bPrev.addEventListener('click',function(){charger(i-1,!son.paused||!son.src?true:false);});
+son.addEventListener('play',function(){bPlay.textContent=' ▶️';});
+son.addEventListener('pause',function(){bPlay.textContent=' ⏸️';});
+son.addEventListener('ended',function(){charger(i+1,true);});
+vol.addEventListener('input',function(){son.volume=vol.value/100;});
+titre.textContent=(1)+'/'+pistes.length+' · '+pistes[0].titre;
+</script>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Contact</h2>
+      <p>Pour un devis, le plus rapide est un message privé avec le modèle de votre voiture.</p>
+      <p>Téléphone : <a href="tel:+33642880280">06 42 88 02 80</a></p>
+      <p>Instagram : <a href="https://www.instagram.com/autotechinstal63" target="_blank" rel="noopener">@autotechinstal63</a></p>
+      <p>TikTok : <a href="https://www.tiktok.com/@autotechinstall63" target="_blank" rel="noopener">@autotechinstall63</a></p>
+      <div class="btns" style="margin-top:14px"><a class="btn" href="https://www.instagram.com/autotechinstal63" target="_blank" rel="noopener">Demander un devis</a><a class="btn alt" href="tel:+33642880280">Appeler</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">AuTotech Install · Clermont-Ferrand et alentours</div></footer>
+</body>
+</html>
